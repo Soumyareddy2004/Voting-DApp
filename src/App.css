@@ -1,38 +1,340 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #08090b 0%, #0d0a0f 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
 .App {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Login Component Styles */
+.login-container {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.wel-msg {
+  font-size: 28px;
+  font-weight: 700;
+  color: #4a5568;
+  margin-bottom: 30px;
+  line-height: 1.3;
+}
+
+.loggin-butt {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.loggin-butt:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.loggin-butt:active {
+  transform: translateY(0);
+}
+
+/* Connected Component Styles */
+.connected-container {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.conn-msg {
+  font-size: 24px;
+  font-weight: 700;
+  color: #4a5568;
+  margin-bottom: 10px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.conn-account {
+  font-size: 14px;
+  color: #718096;
+  margin-bottom: 30px;
+  text-align: center;
+  word-break: break-all;
+  background: #f7fafc;
+  padding: 10px;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+/* Voting Info Section */
+.voting-info {
+  background: #e6fffa;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  border-left: 4px solid #38b2ac;
+}
+
+.voting-info h2 {
+  font-size: 18px;
+  color: #2d3748;
+  margin-bottom: 10px;
+}
+
+.voting-info p {
+  color: #4a5568;
+  font-weight: 600;
+}
+
+/* Candidates Section */
+.candidates-section {
+  margin-bottom: 30px;
+}
+
+.candidates-section h2 {
+  font-size: 20px;
+  color: #2d3748;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.candidate-card {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.candidate-card:hover {
+  border-color: #667eea;
+  background: #edf2f7;
+  transform: translateX(5px);
+}
+
+.candidate-card p {
+  margin: 0;
+}
+
+.candidate-card strong {
+  color: #2d3748;
+  font-size: 16px;
+}
+
+/* Voting Section */
+.voting-section {
+  text-align: center;
+  padding: 25px;
+  background: #f0f9ff;
+  border-radius: 15px;
+  border: 2px solid #bfdbfe;
+}
+
+.voting-section h2 {
+  font-size: 20px;
+  color: #1e40af;
+  margin-bottom: 20px;
+}
+
+.candidate-select {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 16px;
+  border: 2px solid #cbd5e0;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  background: white;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.candidate-select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.vote-button {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  color: white;
+  border: none;
+  padding: 12px 40px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.vote-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(72, 187, 120, 0.6);
+}
+
+.vote-button:disabled {
+  background: #a0aec0;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.voted-message {
+  color: #e53e3e;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 12px;
+  background: #fed7d7;
+  border-radius: 8px;
+  border: 1px solid #feb2b2;
+}
+
+/* Finished Component Styles */
+.finished-container {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+}
+
+.finished-container h1 {
+  font-size: 28px;
+  color: #e53e3e;
+  margin-bottom: 20px;
+}
+
+/* Error and Loading States */
+.error-container {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  border: 2px solid #feb2b2;
+}
+
+.error-container h2 {
+  color: #e53e3e;
+  margin-bottom: 15px;
+}
+
+.error-container p {
+  color: #4a5568;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.error-container button {
+  background: #e53e3e;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.error-container button:hover {
+  background: #c53030;
+}
+
+.loading-container {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 300px;
+  width: 100%;
+}
+
+.loading-container p {
+  font-size: 18px;
+  color: #4a5568;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .connected-container {
+    padding: 20px;
+    margin: 10px;
+  }
+  
+  .login-container {
+    padding: 30px;
+    margin: 10px;
+  }
+  
+  .wel-msg {
+    font-size: 24px;
+  }
+  
+  .candidate-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* Animation for smooth transitions */
+.login-container,
+.connected-container,
+.error-container,
+.loading-container {
+  animation: fadeIn 0.5s ease-in;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
+@keyframes fadeIn {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(20px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
   }
 }
